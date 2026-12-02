@@ -3,11 +3,13 @@ const express = require("express");
 const cors = require("cors");
 const connectDatabase = require("./config/db");
 const authRoutes = require("./routes/auth");
+const noteRoutes = require("./routes/notes");
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use("/auth", authRoutes);
+app.use("/notes", noteRoutes);
 
 const PORT = process.env.PORT || 5000;
 
