@@ -9,6 +9,9 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.get("/", (req, res) => {
+    res.send("Notes Management Application is running successfully!");
+});
 app.use("/auth", authRoutes);
 app.use("/notes", noteRoutes);
 app.use("/notes",note1Routes);
